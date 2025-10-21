@@ -1,26 +1,27 @@
-import {View, Text, Image, FlatList} from "react-native";
+import {View, Text, Image, FlatList, StyleSheet} from "react-native";
 import {SafeAreaView} from "react-native-safe-area-context";
+import users from '../assets/users.json';
 
-const users = [
-    { id: '1', name: 'Man Superman'},
-    { id: '2', name: 'Sweet Girl'},
-    { id: '3', name: 'Sina Weibo'},
-    { id: '4', name: 'QQ'},
-    { id: '5', name: 'Qween 2'},
-    { id: '6', name: 'UC Browser'},
-]
+const imageMap: Record<string, any> = {
+    man: require("../assets/images/man.png"),
+    girl: require("../assets/images/girl.jpg"),
+};
 
 export default function HomeScreen() {
-    const renderItem = ({item}) => (
-        <View>
-            <Text>{item.name}</Text>
-        </View>
-    );
+    const renderItem = ({item}) => {
+        const source = imageMap[item.image];
+        return (
+            <View style={styles.item}>
+                <Text style={styles.name}>{item.name}</Text>
+                <Image source={source}  style={styles.avatar}/>
+            </View>
+        )
+    };
 
     return (
-        <SafeAreaView>
-            <View>
-                <Text>ListUser</Text>
+        <SafeAreaView style={styles.container}>
+            <View style={styles.header}>
+                <Text style={styles.title}>ListUser</Text>
             </View>
             <FlatList
                 data={users}
@@ -30,3 +31,35 @@ export default function HomeScreen() {
         </SafeAreaView>
     )
 }
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: '#919191'
+    },
+    header: {
+        backgroundColor: '#6200EE'
+    },
+    title: {
+        color: '#fff',
+        fontSize: 20,
+        fontWeight: '600'
+    },
+    item: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        padding: 12,
+        borderBottomWidth: 1,
+        gap: 10,
+        borderBottomColor: '#ddd'
+    },
+    avatar :{
+        width: 48,
+        height: 48,
+        borderRadius: 24,
+        marginRight: 12
+    },
+    name: {
+        fontSize: 16
+    }
+})
